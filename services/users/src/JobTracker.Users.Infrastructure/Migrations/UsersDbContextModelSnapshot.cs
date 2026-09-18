@@ -49,6 +49,10 @@ namespace JobTracker.Users.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("password_hash");
 
+                    b.Property<string>("ProfileJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("profile");
+
                     b.HasKey("Id")
                         .HasName("pk_users");
 
