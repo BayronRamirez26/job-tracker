@@ -69,8 +69,15 @@ namespace JobTracker.Applications.Infrastructure.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
                     b.HasKey("Id")
                         .HasName("pk_job_applications");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_job_applications_user_id");
 
                     b.ToTable("job_applications", (string)null);
                 });
