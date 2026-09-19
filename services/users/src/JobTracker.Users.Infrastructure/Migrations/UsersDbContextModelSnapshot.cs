@@ -22,6 +22,44 @@ namespace JobTracker.Users.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("JobTracker.Users.Domain.Entities.Profile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("content");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("name");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_profiles");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_profiles_user_id");
+
+                    b.ToTable("profiles", (string)null);
+                });
+
             modelBuilder.Entity("JobTracker.Users.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -48,10 +86,6 @@ namespace JobTracker.Users.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("password_hash");
-
-                    b.Property<string>("ProfileJson")
-                        .HasColumnType("jsonb")
-                        .HasColumnName("profile");
 
                     b.HasKey("Id")
                         .HasName("pk_users");
