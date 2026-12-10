@@ -4,13 +4,13 @@ Deferred work for the Job Application Tracker, roughly in priority order.
 
 ## Backend
 
-- [ ] **Protect the Applications service with the shared JWT (make auth real).**
-  Today only `GET /api/users/me` requires a token — the Applications and AI
+- [x] **Protect the Applications service with the shared JWT (make auth real).** *(done)*
+  Today only `GET /api/users/me` requires a token; the Applications and AI
   services accept unauthenticated requests, so the login/session in the UI is
   identity only, not enforcement. To close that:
   - Add JWT bearer validation to the Applications API using the *same* HS256
     signing key / issuer / audience as the Users service (share via
-    configuration, not shared code — keep the services autonomous).
+    configuration, not shared code; keep the services autonomous).
   - Put `[Authorize]` on `JobApplicationsController`.
   - Scope applications to their owner: read the `sub` claim (the user id),
     filter every query by it, and stamp it on create so users only ever see
@@ -23,12 +23,12 @@ Deferred work for the Job Application Tracker, roughly in priority order.
 
 ## Frontend
 
-- [ ] Edit an existing application (currently list / create / delete only).
+- [x] Edit an existing application. *(done: detail drawer)*
 - [x] Salary-range fields in the create form. *(done alongside Smart Add)*
-- [ ] Filter the applications list by status.
+- [x] Filter the applications list by status. *(done)*
 - [ ] Add the frontend to CI (build + lint; CI currently covers only the .NET services).
 
 ## Ops / infra
 
 - [ ] Verify the Postgres volumes are **named** so data survives `docker compose down`
-  (containers showed as "Recreated" on restarts — worth confirming the volumes persist).
+  (containers showed as "Recreated" on restarts; worth confirming the volumes persist).
